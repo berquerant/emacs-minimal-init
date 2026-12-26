@@ -152,8 +152,9 @@ Format is: (A%,B/C,D/E,F/G)"
 (defun minimal-init--setup()
   ;;; language
   (set-language-environment minimal-init-language-name)
-  (when (eq minimal-init-language-name "Japanese") ; ignore spell check for Japanese
-    (add-to-list 'ispell-skip-region-alist '("[^\000-\377]+")))
+  (when (string= minimal-init-language-name "Japanese") ; ignore spell check for Japanese
+    (with-eval-after-load 'ispell
+      (add-to-list 'ispell-skip-region-alist '("[^\000-\377]+"))))
   (setq-default bidi-display-reordering nil) ; ignore the writing direction: right to left
 
   ;;; confing system
