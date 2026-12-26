@@ -16,6 +16,7 @@ fi
 touch "${init_el}"
 if ! grep -Fq "(require 'minimal-init)" "${init_el}"; then
   cat <<'EOS' >> "${init_el}"
+
 (add-to-list 'load-path (expand-file-name "site-lisp/emacs-minimal-init" user-emacs-directory))
 (require 'minimal-init)
 (minimal-init-setup)
