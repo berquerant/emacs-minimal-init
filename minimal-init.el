@@ -257,7 +257,6 @@ Format is: (A%,B/C,D/E,F/G)"
         auto-revert-check-vc-info t)
   (minimal-init--protect-function-call global-auto-revert-mode ; revert buffer when the file changes
                                        (global-auto-revert-mode 1))
-  (auto-revert-mode 1)
 
   ;;; etc
   (minimal-init--protect-function-call repeat-mode
